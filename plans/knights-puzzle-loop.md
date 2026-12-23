@@ -315,8 +315,8 @@ path: Cell[]; seed: number }`
 - **What 5b taught (fold in):**
   - The dev server MUST run as a harness-tracked background task
     (`run_in_background` with NO `&`/nohup) or it gets reaped between turns.
-    Reserved human-facing port: **5280** (`--host`, allowedHosts includes
-    `auntie`). Smoke still uses 4317.
+    Reserved human-facing port: **5280**, on localhost only. For a phone test,
+    add `--host <Tailscale IP>` for that test only. Smoke still uses 4317.
   - The evidence-surface + solve-and-judge smoke pattern works well; keep it.
   - **Nil's checkpoint feedback (LOCKED requirements for 5c):**
     1. **Retry button** — reset the CURRENT puzzle to the start (distinct from
@@ -892,7 +892,7 @@ each slice plan-gated + diff-gated by Game Reviewer.
 | 6e    | `b8060b7` | View Solution button (witness playback; never credits a solve)                        |
 | 6f    | `8f8ff65` | Hint button (next correct move / honest off-path; witness-only)                       |
 
-**Running for Nil:** `bun run dev -- --port 5280 --host` (harness-tracked bg).
+**Running for Nil:** `bun run dev -- --port 5280` (harness-tracked bg, localhost only).
 **Not done (Nil-gated):** push / Vercel deploy / DNS — unchanged from batch 5.
 
 **parked-for-Nil (awaiting confirmation, default already shipped):**
